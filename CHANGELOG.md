@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed (this fork — rasrobo/gflow-cli)
+
+- **Telemetry uploads are now opt-in.** Upstream gflow-cli sends weekly aggregate usage totals by default (with an opt-out). This fork sends nothing until the user explicitly runs `gflow telemetry on`: the consent gate upstream applied only in consent regions now applies everywhere, and the notice version was bumped so earlier consents do not carry over. Local counting behaviour is unchanged, and `gflow telemetry off` still disables everything.
+- Added a "Why this fork exists" note and a "Support this fork" README section, plus a Buy Me a Coffee entry (`robodigitalis`) in `.github/FUNDING.yml`. Upstream author credit and the MIT license are unchanged.
+
 ## [0.123.0] — 2026-12-25
 
 ### Changed

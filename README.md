@@ -9,6 +9,8 @@
 **English** | [简体中文](https://github.com/ffroliva/gflow-cli/blob/main/README.zh-CN.md) | [Türkçe](https://github.com/ffroliva/gflow-cli/blob/develop/README.tr.md) | [Português (Brasil)](https://github.com/ffroliva/gflow-cli/blob/main/README.pt-BR.md) | [日本語](https://github.com/ffroliva/gflow-cli/blob/develop/README.ja.md) · **[Documentation](https://ffroliva.github.io/gflow-cli/docs/)**
 
 > **gflow (`gflow-cli`) is an open-source MCP server and command-line tool that automates [Google Flow](https://labs.google/fx/tools/flow).** It generates Veo 3.1 and Omni video and Nano Banana images from Claude Code, Claude Desktop, Cursor, Codex, VS Code or your terminal, billed to your own Google account's Flow credits. Use `gflow` as a Google Flow CLI or a Veo MCP server. Install it from PyPI with `uv tool install gflow-cli` (MIT, macOS, Windows and Linux).
+> **Fork note:** this repository is the [rasrobo fork](https://github.com/rasrobo/gflow-cli) of [ffroliva/gflow-cli](https://github.com/ffroliva/gflow-cli), created and maintained by Flavio Oliva (`ffroliva`) — the original work, and the credit for it, is his. This fork tracks upstream closely and adds small, documented extensions (see [Why this fork exists](#why-this-fork-exists)).
+
 
 [![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-ffroliva-gflow-cli-9b16404d/badge.svg)](https://www.tensorblock.co/mcp/servers/github-ffroliva-gflow-cli-9b16404d)
 
@@ -33,6 +35,18 @@
 <!-- sponsors-gold:end -->
 
 **Why it exists: automation.** gflow-cli lets agents, harnesses and scripts generate images and videos on a user's own Google Flow account, predictably, and spend the credits the user pays for along a correct, accountable path. For these users Flow's web interface is noise. The browser is used only where it is strictly necessary, to mint the reCAPTCHA token each request carries, and it runs headless by default; the measured request shapes then go to Flow over direct HTTP. Which commands use a browser, and how, is listed per command in [BROWSER_MODES](https://ffroliva.github.io/gflow-cli/docs/BROWSER_MODES/). The remaining limits are stated under [Architecture & current limitations](#architecture--current-limitations).
+
+
+## Why this fork exists
+
+We run gflow-cli in production pipelines, and we forked it to extend its capability beyond what upstream ships today — not to replace it. Upstream `ffroliva/gflow-cli` remains the source of the core tool; this fork is where our extensions live, while we keep tracking upstream closely and crediting the original author.
+
+What the fork changes, so far:
+
+- **Telemetry off by default.** Upstream sends weekly aggregate usage totals unless you opt out. This fork sends nothing until you explicitly opt in with `gflow telemetry on`.
+- **More capability, as it lands.** Additional model tiers and workflow extensions will be added here as they are built and verified.
+
+Everything else — the CLI, the MCP server, the measured Flow request shapes — is upstream's work, under the same MIT license.
 
 <!-- browser-modes-table -->
 
@@ -482,6 +496,15 @@ Patched gflow-cli in your fork? Please [open an issue](https://github.com/ffroli
 <!-- sponsors:start -->
 No sponsors yet. <a href="https://github.com/sponsors/ffroliva/sponsorships?frequency=one-time&amp;amount=5">Be the first</a> — every public sponsor is listed here.
 <!-- sponsors:end -->
+
+
+## Support this fork
+
+If this fork's extensions are useful to you, you can support their maintenance:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-robodigitalis-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/robodigitalis)
+
+To support the original project and its author, see [Support gflow-cli](#support-gflow-cli) above.
 
 ## License & legal
 
