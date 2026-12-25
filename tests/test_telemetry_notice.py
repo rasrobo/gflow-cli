@@ -54,8 +54,10 @@ def test_notice_not_seen_means_no_upload(tmp_path: Path) -> None:
     assert not telemetry.uploads_enabled()
 
 
-def test_notice_seen_means_upload_is_enabled_by_default(tmp_path: Path) -> None:
+def test_notice_seen_alone_does_not_enable_upload_in_this_fork(tmp_path: Path) -> None:
     _enable_upload(tmp_path / "gflow_home")
+    assert not telemetry.uploads_enabled()
+    telemetry.set_consent()
     assert telemetry.uploads_enabled()
 
 
@@ -193,7 +195,7 @@ def test_consent_region_blocks_upload_until_consent(monkeypatch: pytest.MonkeyPa
     monkeypatch.setattr(telemetry, "consent_region", lambda: True)
     assert (
         telemetry.upload_disabled_reason()
-        == "consent needed in your region: run gflow telemetry on"
+        == "telemetry uploads are opt-in in this fork: run gflow telemetry on"
     )
     telemetry.set_consent()
     assert telemetry.uploads_enabled()
@@ -225,13 +227,13 @@ def test_on_and_off_persist_consent_only_in_consent_region(
     assert not (home / "telemetry.consent").exists()
 
 
-def test_on_does_not_write_consent_outside_consent_region(
+def test_on_writes_consent_outside_consent_region_in_this_fork(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     monkeypatch.setattr(telemetry, "consent_region", lambda: False)
     result = CliRunner().invoke(main, ["telemetry", "on"])
     assert result.exit_code == 0, result.output
-    assert not (Path.cwd() / "gflow_home" / "telemetry.consent").exists()
+    assert (Path.cwd() / "gflow_home" / "telemetry.consent").exists()
 
 
 def test_eu_notice_is_selected_and_mentions_explicit_consent(
@@ -251,7 +253,7 @@ def test_telemetry_status_shows_consent_reason(monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setattr(telemetry, "consent_region", lambda: True)
     result = CliRunner().invoke(main, ["telemetry", "status"])
     assert result.exit_code == 0, result.output
-    assert "Upload: off (consent needed in your region: run gflow telemetry on)" in result.output
+    assert "Upload: off (telemetry uploads are opt-in in this fork: run gflow telemetry on)" in result.output
 
 
 def test_notice_shows_once_per_version() -> None:
@@ -268,6 +270,8 @@ def test_new_notice_version_stops_upload_until_shown(tmp_path: Path) -> None:
     _meta(home, "notice_seen_at", "2026-11-01T00:00:00+00:00")
     assert not telemetry.uploads_enabled()
     assert telemetry.maybe_show_notice()
+    assert not telemetry.uploads_enabled()
+    telemetry.set_consent()
     assert telemetry.uploads_enabled()
 
 
@@ -371,6 +375,7 @@ def test_notice_is_not_shown(case: str, monkeypatch: pytest.MonkeyPatch, tmp_pat
 def test_off_stops_counting_and_upload_and_persists(tmp_path: Path) -> None:
     home = tmp_path / "gflow_home"
     _enable_upload(home)
+    telemetry.set_consent()
     assert telemetry.uploads_enabled()
     result = CliRunner().invoke(main, ["telemetry", "off"])
     assert result.exit_code == 0, result.output

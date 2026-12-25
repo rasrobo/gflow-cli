@@ -58,15 +58,16 @@ ARGV_META = "telemetry_argv"  # ctx.meta key: the root's argv, kept by CountingG
 OFF_FILE = "telemetry.off"
 CONSENT_FILE = "telemetry.consent"
 SCHEMA = 1
-NOTICE_VERSION = 4
+NOTICE_VERSION = 5
 NOTICE_TEXT = (
-    "gflow sends weekly usage totals to improve it, and we share overall figures publicly and "
-    "with\n"
+    "gflow can send weekly usage totals to help improve it, if you opt in; overall figures are "
+    "shared publicly "
+    "and with\n"
     "sponsors. Commands, flag names, models, browser engine, image transport, the Flow site used,\n"
     "error codes, and your country as a total. No ID, prompts, paths or account details. Each\n"
     "report is added to totals and discarded.\n"
-    "Turn it off: gflow telemetry off, or set GFLOW_CLI_TELEMETRY=0\n"
-    "See exactly what is sent: gflow telemetry show. Full notice: gflow docs TELEMETRY"
+    "This fork sends nothing unless you opt in: gflow telemetry on (undo: gflow telemetry off)\n"
+    "See exactly what would be sent: gflow telemetry show. Full notice: gflow docs TELEMETRY"
 )
 NOTICE_TEXT_CONSENT = (
     "gflow can send weekly usage totals to help improve it; overall figures are shared publicly "
@@ -305,9 +306,7 @@ def set_opted_out(value: bool) -> None:
 
 
 def set_consent() -> None:
-    """Persist explicit upload consent when this machine is in a consent region."""
-    if not consent_region():
-        return
+    """Persist explicit upload consent. This fork is opt-in in every region."""
     path = _resolve_home() / CONSENT_FILE
     try:
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -361,8 +360,8 @@ def upload_disabled_reason() -> str | None:
             return "server stopped uploads"
         if meta.get("notice_seen_version") != str(NOTICE_VERSION):
             return "notice not shown yet"
-        if consent_region() and consent_at() is None:
-            return "consent needed in your region: run gflow telemetry on"
+        if consent_at() is None:
+            return "telemetry uploads are opt-in in this fork: run gflow telemetry on"
         return None
     except Exception:  # noqa: BLE001 - any uncertain upload state stays off
         return "local usage state unavailable"

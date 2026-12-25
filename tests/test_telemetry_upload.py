@@ -630,6 +630,9 @@ def test_report_survives_the_parent_exiting_at_once(_home: Path, tmp_path: Path)
     start = _week_start()
     week = _week_id(start)
     _seed_week(_home, week, start=start, due_at=start + timedelta(days=7))
+    (_home / "telemetry.consent").write_text(
+        "2026-01-01T00:00:00+00:00" + chr(10) + str(telemetry.NOTICE_VERSION) + chr(10)
+    )
     received: list[bytes] = []
 
     class Handler(BaseHTTPRequestHandler):

@@ -69,27 +69,29 @@ that have already been added.
 
 ## When an upload can happen
 
-Uploads are enabled by default outside the EU and EEA, but only when all these conditions are met:
+In this fork, uploads are opt-in in every region: they can happen only when you have opted in
+and all these conditions are met:
 
+- You have opted in with `gflow telemetry on`, which records your consent locally (see below).
 - This machine has shown the notice below in an interactive terminal. Nothing is uploaded on the run
-  that first shows it, and only weeks that began after the notice was shown can be sent. In the
-  EU and EEA the week must also have begun after you ran `gflow telemetry on`.
+  that first shows it, and only weeks that began after the notice was shown can be sent. The week must
+  also have begun after you ran `gflow telemetry on`.
 - gflow-cli was installed from a package index. Editable and local-source installs do not upload.
 - The process is not running in CI, and uploads have not been turned off or disabled by the server.
 - A completed week is due. Its send time is chosen randomly within the seven days after that week
   ends. There is at most one attempt per day.
 
-## EU and EEA: uploads need your consent
+## Uploads need your consent (this fork: every region)
 
-gflow checks the machine's timezone only. It uses the `TZ` IANA timezone when set, otherwise the
-POSIX local timezone configuration or the Windows timezone key. A timezone that cannot be
-determined is treated as being in the EU/EEA, so uploads stay off until you consent. gflow does not
-read your IP address or locale to make this decision, and never sends the timezone or region.
+Upstream gflow-cli requires consent only in the EU and EEA and checks the machine's timezone to
+decide that. This fork requires consent in every region, so the timezone check only selects which
+notice wording is shown. gflow does not read your IP address or locale to make this decision, and
+never sends the timezone or region.
 
-Local counters still work in the EU/EEA and remain on your device unless you consent. To allow
-weekly uploads, run `gflow telemetry on`; this records your choice locally in
+Local counters still work and remain on your device unless you consent. To allow weekly
+uploads, run `gflow telemetry on`; this records your choice locally in
 `<GFLOW_CLI_HOME>/telemetry.consent`, together with the notice version you agreed to. When the
-notice changes (version 4 added image transport), uploads stop until you run
+notice changes (version 5 made uploads opt-in in this fork), uploads stop until you run
 `gflow telemetry on` again. Run `gflow telemetry off` to withdraw consent and stop
 counting and uploads. Environment kill switches still take precedence.
 
@@ -112,8 +114,8 @@ uploading until a person runs a gflow command from an interactive terminal.
 Run `gflow telemetry off` to stop local counting and uploads. Add `--delete` to also remove the local
 usage database. You can also set `GFLOW_CLI_TELEMETRY=0` or `DO_NOT_TRACK=1` in the process
 environment, `$GFLOW_CLI_HOME/.env`, or the working-directory `.env`. Any one of these can turn
-uploads off. `gflow telemetry on` removes the local opt-out marker; environment kill switches still take
-precedence, and uploads still require the notice to have been shown.
+uploads off. `gflow telemetry on` removes the local opt-out marker and records your consent; environment
+kill switches still take precedence, and uploads still require the notice to have been shown.
 
 For exact switch status, run `gflow telemetry status`. The `gflow telemetry on` and `off` controls
 are CLI-only by design; MCP exposes local statistics through `gflow_usage_stats` but does not expose
@@ -126,15 +128,15 @@ the sender is `src/gflow_cli/telemetry_upload.py` in this repository.
 
 ## Notice
 
-Notice version: 4
+Notice version: 5
 
 ```text
-gflow sends weekly usage totals to improve it, and we share overall figures publicly and with
+gflow can send weekly usage totals to help improve it, if you opt in; overall figures are shared publicly and with
 sponsors. Commands, flag names, models, browser engine, image transport, the Flow site used,
 error codes, and your country as a total. No ID, prompts, paths or account details. Each
 report is added to totals and discarded.
-Turn it off: gflow telemetry off, or set GFLOW_CLI_TELEMETRY=0
-See exactly what is sent: gflow telemetry show. Full notice: gflow docs TELEMETRY
+This fork sends nothing unless you opt in: gflow telemetry on (undo: gflow telemetry off)
+See exactly what would be sent: gflow telemetry show. Full notice: gflow docs TELEMETRY
 ```
 
 The notice shown in the EU/EEA:
